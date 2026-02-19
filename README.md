@@ -1,0 +1,15 @@
+Tugas 3 proyek web ini untuk membuat program zodiak sederhana yang dimana membutuhkan input user tentang tanggal dan bulan kelahiran mereka yang nantinya akan di proses oleh program untuk mencocokkan zodiak mana yang sesuai dengan input user.
+
+Pada kode dimulai dengan const readline = require("readline") yang dimana berfungsi untuk memanggil salah satu fungsi node.js yang bernama readline. Berdasarkan yang saya pelajari dari google, readline ini agar user bisa memasukkan input mereka di terminal yang nantinya menjadi data kita untuk memproses zodiaknya. Kemudian const rl = readline.createInterface({ input: process.stdin, output: process.stdout, merupakan bagian membuat objek interface bernama rl, stdin sebagai sumber input dari keyboard, dan stdout untuk tempat output ditampilkan di terminal. Tanpa bagian-bagian ini, program tidak akan bisa menerima input dari user.
+
+Kemudian console.log("Selamat datang di program zodiak sederhana! Silahkan masukkan data mu."); console.log("\n"), dgunakan untuk menampilkan teks ke terminal dan \n berfungsi agar ada space antara kata pembuka dan bagian utama input user.
+
+rl.question("Masukkan nama kamu: ", function(nama) berfungsi untuk menampilkan sekaligus menunggu jawaban user, dengan function nama yang dimana fungsinya baru akan dijalankan setelah user memasukkan jawaban, nah jawaban dari user akan disimpan di variabel nama tadi, dimana input dari rl.question ini bertipe string. rl.question("Masukkan tanggal lahir (1-31): ", function(tanggal) { rl.question("Masukkan bulan lahir (1-12): ", function(bulan) ini sama saja yang dimana fungsi tanggal dan bulan baru akan dijalankan setelah ada input dari user yang dimana jawabannya akan disimpan di variabel tanggal dan bulan.
+
+tanggal = parseInt(tanggal); bulan = parseInt(bulan); Nah karena input dari rl.question selalu bertipe string, agar bisa kita gunakan operator >= dan <= haruslah kita ubah jadi tipe number, yang dimana parseInt akan bekerja mengubah string ke bilangan bulat.  
+
+let zodiak; variabel ini untuk menyimoan hasil zodiak yang ditentukan oleh kondisi if else. Dimana if ((tanggal >= 20 && bulan === 1) || (tanggal <= 18 && bulan === 2)) digunakan = dan <= untuk menentukan rentang angka, && berarti dan seperti yang diajarkan dipertemuan sebelumnya harus memenuhi semua kondisi benar, dan || berarti atau yang artinya salah satu kondisi boleh benar. Jadi arti kode ini tanggal >= 20 DAN bulan Januari ATAU tanggal >= 18 DAN bulan februari yang nantinya akan tergolong Aquarius.
+
+else { console.log("\n Error, silahkan masukkan tanggal (1-31) dan bulan (1-12) yang sesuai"); rl.close(); return; } bagian ini berfungsi untuk menampung semua kondisi salah dari kondisi if dan else if sebelumnya, yang dianggap input tidak valid. rl.close() berguna untuk menutup readline agar program stop dan return untuk menghentikan eksekusi agar tidak lanjut.
+
+Terakhir bagian output console.log("\n Halo " + nama + ", berdasarkan tanggal " + tanggal + " dan bulan " + bulan + " zodiakmu adalah " + zodiak + "."); digunakan untuk menampilkan hasil akhir secara string ke user.
